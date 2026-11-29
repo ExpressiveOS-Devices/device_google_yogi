@@ -11,14 +11,15 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 
-class HiLightFragment : PreferenceFragmentCompat() {
+class HiLightFragment : SettingsBasePreferenceFragment() {
 
     private lateinit var mainSwitch: MainSwitchPreference
     private lateinit var triggers: Map<String, SwitchPreferenceCompat>
+    private lateinit var previewPref: Preference
     private lateinit var preview: LightBarPreview
 
     private val resolver get() = requireContext().contentResolver
@@ -53,7 +54,7 @@ class HiLightFragment : PreferenceFragmentCompat() {
             }
         }
 
-        findPreference<Preference>("hilight_preview")!!.apply {
+        previewPref = findPreference<Preference>("hilight_preview")!!.apply {
             isVisible = preview.isAvailable
             setOnPreferenceClickListener {
                 preview.play()
@@ -82,6 +83,10 @@ class HiLightFragment : PreferenceFragmentCompat() {
         triggers.forEach { (key, pref) ->
             pref.isChecked = HiLightSettings.isOn(resolver, key)
             pref.isEnabled = enabled
+        }
+        previewPref.isEnabled = enabled
+        if (!enabled) {
+            preview.stop()
         }
     }
 }

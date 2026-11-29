@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Daryl Denson
+  SPDX-License-Identifier: Apache-2.0
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Disabled, Unchecked -->
+    <item
+        android:color="@color/settingslib_materialColorSurfaceContainerHighest"
+        android:state_enabled="false"
+        android:state_checked="false" />
+    <!-- Disabled, Checked -->
+    <item
+        android:alpha="0.60"
+        android:color="@color/settingslib_materialColorOnSurface"
+        android:state_enabled="false"
+        android:state_checked="true" />
+    <!-- Enabled, Checked -->
+    <item
+        android:color="@color/settingslib_materialColorPrimary"
+        android:state_checked="true" />
+    <!-- Enabled, Unchecked -->
+    <item
+        android:color="@color/settingslib_materialColorSurfaceContainerHighest"
+        android:state_checked="false" />
+</selector>

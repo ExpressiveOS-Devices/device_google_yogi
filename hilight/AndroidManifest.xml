@@ -20,7 +20,7 @@
             android:name=".HiLightActivity"
             android:label="@string/hilight_title"
             android:icon="@drawable/ic_hilight"
-            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:theme="@style/Theme.HiLight.Expressive"
             android:exported="true">
             <!-- An entry in Settings > System, where stock Pixel Settings puts HiLight. -->
             <intent-filter>

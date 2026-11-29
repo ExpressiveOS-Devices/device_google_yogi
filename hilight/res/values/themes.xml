@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Daryl Denson
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <style name="Theme.HiLight.Expressive" parent="Theme.SubSettingsBase.Expressive">
+        <item name="expressiveSwitchStyle">@style/HiLightSwitchStyle.Expressive</item>
+    </style>
+
+    <style name="HiLightSwitchStyle.Expressive" parent="SettingslibSwitchStyle.Expressive">
+        <item name="thumbIconTint">@color/hilight_switch_thumb_icon</item>
+        <item name="thumbTint">@color/hilight_switch_thumb</item>
+        <item name="trackTint">@color/hilight_switch_track</item>
+        <item name="trackDecorationTint">@color/hilight_switch_track_decoration</item>
+    </style>
+</resources>

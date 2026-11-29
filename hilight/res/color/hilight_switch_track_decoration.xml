@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Daryl Denson
+  SPDX-License-Identifier: Apache-2.0
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Checked: M3E filled track uses no outline -->
+    <item
+        android:color="@android:color/transparent"
+        android:state_checked="true" />
+    <!-- Disabled, Unchecked: >= 3.0:1 outline visibility on M3E card surface -->
+    <item
+        android:alpha="0.78"
+        android:color="@color/settingslib_materialColorOutline"
+        android:state_enabled="false" />
+    <!-- Enabled, Unchecked -->
+    <item
+        android:color="@color/settingslib_materialColorOutline" />
+</selector>

@@ -17,3 +17,8 @@ allow hal_face cameraserver:memfd_file { read write getattr map };
 # Pixel Power HAL priority charging in sysfs_batteryinfo
 allow hal_power_server sysfs_batteryinfo:dir r_dir_perms;
 allow hal_power_server sysfs_batteryinfo:file rw_file_perms;
+
+# Silence continuous Perfetto TracingMuxer socket probes from stock camera and
+# codec2 HALs (public unversioned attributes; matches zuma/gs201 vendor policy).
+dontaudit hal_camera_server traced_producer_socket:sock_file write;
+dontaudit hal_codec2_server traced_producer_socket:sock_file write;
