@@ -125,11 +125,9 @@ PRODUCT_COPY_FILES += \
 
 # HiLight, the light bar on the back: a Settings > System page for the stock
 # Pixel settings that the Google app (Gemini) and NotificationAttentionHelper
-# (calls from favorites) read, and the build flag for the favorites light.
+# (calls from favorites) read.
 PRODUCT_PACKAGES += \
     HiLight
-PRODUCT_RELEASE_CONFIG_MAPS += \
-    device/google/yogi/hilight/release/release_config_map.textproto
 
 # Keep Google Play services from preparing Google's OTAs (configs/sysconfig/disable-google-ota.xml).
 PRODUCT_COPY_FILES += \
