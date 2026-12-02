@@ -218,8 +218,6 @@ system_ext/etc/vintf/manifest/com.google.pixel.camera.services@1.0-service-googl
 
 # Adaptive Charging, Battery Health & 80% Charge Limit Discovery
 product/etc/sysconfig/adaptivecharging.xml
-product/overlay/PixelBatteryHealthOverlay.apk;MAKE_COPY_RULE_ONLY
-product/overlay/PixelBatteryLotXOverlay.apk;MAKE_COPY_RULE_ONLY
 
 # Google Camera power-save allowlist for HDR+ / background processing
 product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml
@@ -227,9 +225,6 @@ product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml
 # eSIM (eUICC) and Multiple Enabled Profiles (MEP) feature declarations
 product/etc/permissions/android.hardware.telephony.euicc.xml
 product/etc/permissions/android.hardware.telephony.euicc.mep.xml
-
-# Pixel Screenshots (Pearl) SystemUI integration overlay
-product/overlay/PearlOverlay2024.apk;MAKE_COPY_RULE_ONLY
 
 # Pixel Face Unlock Settings and guidance overlay
 product/overlay/TrafficLightFaceOverlay.apk;MAKE_COPY_RULE_ONLY
