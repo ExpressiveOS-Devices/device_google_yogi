@@ -50,7 +50,7 @@ build_id="$(basename "$image_zip" .zip | sed 's/^image-yogi-//')"
 # BoardConfig.mk and the fingerprints in eos_yogi.mk describe these images. A build that
 # pairs them with another release's images boots with the wrong patch level (KeyMint treats a
 # lower one as a downgrade and existing keystore keys stop working). Change all of them together.
-STOCK_BUILD=cp4a.261105.040.d1
+STOCK_BUILD=cp4a.261205.008.b2
 [[ "$build_id" == "$STOCK_BUILD" ]] ||
     { echo "image is $build_id, but this tree expects $STOCK_BUILD: move BoardConfig.mk, eos_yogi.mk and STOCK_BUILD here first" >&2; exit 1; }
 
