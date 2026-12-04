@@ -9,9 +9,9 @@ user=_app isPrivApp=true seinfo=platform name=com.google.android.grilservice dom
 user=_app isPrivApp=true seinfo=platform name=com.google.android.rilextension domain=rilextensionservice_app levelFrom=all
 user=_app isPrivApp=true seinfo=platform name=com.google.android.modem.pms domain=pixel_modem_app type=app_data_file levelFrom=none
 user=_app isPrivApp=true seinfo=EuiccSupportPixel name=com.google.euiccpixel domain=euiccpixel_app type=app_data_file levelFrom=all
-# Stock matches its ImsStack as the radio user. Ours is built from AOSP and runs
-# as an ordinary platform-signed app.
-user=_app isPrivApp=true seinfo=platform name=com.android.imsstack domain=imsstack_app type=app_data_file levelFrom=all
+# AOSP ImsStack sets android:sharedUserId="android.uid.phone" (radio) since CP4A
+# (android-17.0.0_r2), matching stock.
+user=radio isPrivApp=true seinfo=platform name=com.android.imsstack domain=imsstack_app type=app_data_file levelFrom=all
 # Satellite: Google's NTN service runs as the system user, MediaTek's as an
 # ordinary platform-signed priv-app. Both are re-signed with our platform key.
 user=system seinfo=platform name=com.google.android.satellite domain=pixelntnservice_app type=app_data_file levelFrom=all

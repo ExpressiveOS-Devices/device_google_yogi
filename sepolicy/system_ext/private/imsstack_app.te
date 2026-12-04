@@ -13,6 +13,7 @@ allow imsstack_app {
     activity_service
     activity_task_service
     alarm_service
+    app_function_service
     audio_service
     audioserver_service
     autofill_service
