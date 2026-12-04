@@ -27,6 +27,13 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/priv-app/GooglePackageInstaller/% \
     system/priv-app/TagGoogle/%
 
+# Normalize GMS / microG mode before inheriting device.mk and common.mk
+WITH_MICROG ?= false
+ifeq ($(WITH_MICROG),true)
+WITH_GMS := false
+endif
+WITH_GMS ?= true
+
 # Device
 $(call inherit-product, device/google/yogi/device.mk)
 
@@ -55,7 +62,6 @@ TARGET_SCREEN_WIDTH := 1080
 PRODUCT_PACKAGE_OVERLAYS += device/google/yogi/overlay-expressiveos
 
 # ExpressiveOS
-WITH_GMS := true
 TARGET_HAS_UDFPS := false
 TARGET_ENABLE_BLUR := true
 
