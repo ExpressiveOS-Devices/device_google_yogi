@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Standalone privileged-permission allowlist for Pixel 11 /product/priv-app
+     hardware, carrier, eSIM, satellite, and camera blobs when vendor/gms is
+     omitted (WITH_GMS=false / WITH_MICROG=true).
+-->
+<permissions>
+    <privapp-permissions package="com.google.android.carrier">
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.MODIFY_PHONE_STATE" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <permission name="android.permission.WRITE_APN_SETTINGS" />
+        <permission name="com.android.permission.INSTALL_EXISTING_PACKAGES" />
+    </privapp-permissions>
+
+    <privapp-permissions package="com.google.android.euicc">
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+        <permission name="android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS" />
+        <permission name="android.permission.MANAGE_SUBSCRIPTION_PLANS" />
+        <permission name="android.permission.MODIFY_PHONE_STATE" />
+        <permission name="android.permission.READ_NETWORK_USAGE_HISTORY" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <permission name="android.permission.READ_SUBSCRIPTION_PLANS" />
+        <permission name="android.permission.REAL_GET_TASKS" />
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <permission name="android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS" />
+        <permission name="com.android.permission.INSTALL_EXISTING_PACKAGES" />
+        <permission name="com.android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS" />
+        <permission name="com.google.android.permission.USE_GRIL" />
+    </privapp-permissions>
+
+    <privapp-permissions package="com.google.android.GoogleCamera">
+        <permission name="android.permission.ACCESS_BLOBS_ACROSS_USERS" />
+        <permission name="android.permission.ALLOCATE_AGGRESSIVE" />
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.INSTALL_PACKAGE_UPDATES" />
+        <permission name="android.permission.BIND_WALLPAPER" />
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.MANAGE_WIFI_NETWORK_SELECTION" />
+        <permission name="android.permission.LOCAL_MAC_ADDRESS" />
+        <permission name="android.permission.POST_NOTIFICATIONS" />
+        <permission name="android.permission.CONTROL_DEVICE_LIGHTS" />
+    </privapp-permissions>
+
+    <privapp-permissions package="com.google.android.apps.camera.services">
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.MODIFY_AUDIO_ROUTING" />
+        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+        <permission name="android.permission.MANAGE_USB" />
+    </privapp-permissions>
+
+    <privapp-permissions package="com.google.android.wfcactivation">
+        <permission name="android.permission.CONNECTIVITY_INTERNAL" />
+        <permission name="android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS" />
+        <permission name="android.permission.MODIFY_PHONE_STATE" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <permission name="android.permission.WRITE_APN_SETTINGS" />
+    </privapp-permissions>
+
+    <privapp-permissions package="com.google.android.apps.stargate">
+        <permission name="android.permission.SATELLITE_COMMUNICATION" />
+        <permission name="android.permission.BIND_SATELLITE_GATEWAY_SERVICE" />
+        <permission name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <permission name="android.permission.LOCATION_BYPASS" />
+        <permission name="com.google.android.apps.stargate.permission.SEND_EMERGENCY_INTENTS" />
+        <permission name="com.google.android.apps.stargate.permission.END_EMERGENCY_INTENTS" />
+        <permission name="com.google.android.apps.stargate.permission.SEND_NON_EMERGENCY_INTENTS" />
+        <permission name="com.google.android.apps.stargate.permission.END_NON_EMERGENCY_INTENTS" />
+        <permission name="com.google.android.apps.messaging.emergency.permission.START_ESOS_CONVERSATION" />
+    </privapp-permissions>
+</permissions>
