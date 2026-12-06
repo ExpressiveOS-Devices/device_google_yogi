@@ -214,6 +214,5 @@ product/etc/default-permissions/default-permissions_com.google.android.apps.carr
 # FEATURE_FACE see no face sensor.
 product/etc/permissions/android.hardware.biometrics.face.xml
 
-# Pixel Fold Dual Front Streaming and Foldable Wallpapers
-vendor/etc/permissions/com.google.pixel.camera.concurrent_foldable_dual_front.xml
+# Pixel Fold Foldable Wallpapers (concurrent_foldable_dual_front.xml ships in prebuilt vendor.img)
 product/app/PixelWallpapers2026Foldable/PixelWallpapers2026Foldable.apk;PRESIGNED
