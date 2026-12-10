@@ -17,10 +17,7 @@
     <integer name="config_showTemperatureWarning">1</integer>
     <integer name="config_showUsbPortAlarm">1</integer>
 
-    <!-- Also from stock: Pixel's screenshot editors and Quick Share copy, which we ship
-         (CreativeAssistant, MarkupGoogle_v2, GMS), and the icon animation haptic. -->
-    <string name="config_preferredScreenshotEditor" translatable="false">com.google.android.apps.pixel.creativeassistant/com.google.android.apps.pixel.creativeassistant.ExternalEditActivity</string>
-    <string name="config_screenshotEditor" translatable="false">com.google.android.markup/com.google.android.markup.AnnotateActivity</string>
-    <string name="config_remoteCopyPackage" translatable="false">com.google.android.gms/.nearby.sharing.RemoteCopyShareSheetActivity</string>
+    <!-- Also from stock: the icon animation haptic. Pixel's screenshot editors and
+         Quick Share copy are in SystemUIOverlayYogiGms (GApps builds only). -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
 </resources>

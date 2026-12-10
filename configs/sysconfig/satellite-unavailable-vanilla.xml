@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 ExpressiveOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Non-GMS builds ship no satellite service (see proprietary-files-gms.txt), but
+     the stock vendor image still declares the hardware feature. Mark it
+     unavailable so telephony and Settings do not offer satellite messaging. -->
+<config>
+    <unavailable-feature name="android.hardware.telephony.satellite" />
+</config>
