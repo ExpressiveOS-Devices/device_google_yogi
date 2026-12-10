@@ -40,6 +40,16 @@ module = ExtractUtilsModule(
     add_generated_carriersettings_file=True,
 )
 
+gms_module = ExtractUtilsModule(
+    'yogi-gms',
+    'google',
+    device_rel_path='device/google/yogi',
+    namespace_imports=namespace_imports,
+    lib_fixups=lib_fixups,
+    skip_main_proprietary_file=True,
+)
+gms_module.add_proprietary_file('proprietary-files-gms.txt')
+
 if __name__ == '__main__':
-    utils = ExtractUtils.device(module)
+    utils = ExtractUtils(module, [gms_module])
     utils.run()
