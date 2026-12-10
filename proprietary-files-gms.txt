@@ -30,3 +30,20 @@ product/priv-app/HotwordEnrollmentXGoogleFUSIONPro/HotwordEnrollmentXGoogleFUSIO
 system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/etc/sysconfig/preinstalled-packages-hotword-google-fusion-pro.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
+
+# Satellite (NTN). Stock's framework RRO names com.google.android.satellite as
+# config_satellite_service_package. GApps builds only: PixelSatelliteService binds
+# SCONE (com.google.android.scone) for entitlement and capability, which non-GMS
+# builds do not ship. PixelSatelliteService runs as android.uid.system, and
+# MediaTek's service needs DEVICE_POWER, so both are re-signed with the platform
+# key, not PRESIGNED. (satellite_sos.xml comes from vendor/gms.)
+product/priv-app/SatelliteGateway-Phone-v96792000/SatelliteGateway-Phone-v96792000.apk;PRESIGNED
+system_ext/priv-app/PixelSatelliteService/PixelSatelliteService.apk
+system_ext/priv-app/VendorImplSatelliteService/VendorImplSatelliteService.apk
+product/etc/permissions/android.hardware.telephony.satellite.xml
+
+# Google Camera: GApps builds only. Non-GMS builds ship an open-source camera app
+# instead (Pixel Camera Services and the camera extension libraries stay in
+# proprietary-files.txt, so a user-installed Google Camera still works).
+product/priv-app/GoogleCamera/GoogleCamera.apk;OVERRIDES=Camera2;PRESIGNED
+product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml

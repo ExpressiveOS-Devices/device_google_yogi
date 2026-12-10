@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pixel experience feature flags that vendor/gms declares on GApps builds
+     (pixel_experience_*.xml, nexus.xml). The stock Pixel telephony, eSIM, carrier
+     and satellite apps this tree keeps check them: without PIXEL_2026_EXPERIENCE,
+     PixelSatelliteService crash-loops with "Satellite service not supported for
+     this device!". Feature names only, from stock CP4A.261205.008.B2. -->
+<config>
+    <feature name="com.google.android.feature.PIXEL_2017_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2018_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2019_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2019_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2020_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2020_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2021_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2021_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2022_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2022_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2023_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2023_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2024_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2024_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2025_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2025_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2026_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2026_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_EXPERIENCE" />
+</config>

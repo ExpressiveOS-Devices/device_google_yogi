@@ -1,9 +1,8 @@
-# All blobs are extracted from Google factory image CD1A.261005.003 (yogi)
-# with ./extract-files.py <dumpyara dump>. Vendor, kernel and firmware are
-# stock images instead (extract-images.sh).
+# All blobs are extracted from Google factory image CP4A.261205.008.B2 (yogi)
+# with ./extract-files.py <image-yogi-*.zip or dumpyara dump>. Vendor, kernel
+# and firmware are stock images instead (extract-images.sh).
 
 # Carrier setup and settings
-product/etc/sysconfig/preinstalled-packages-pixel-carrier.xml
 product/priv-app/CarrierSettings/CarrierSettings.apk;PRESIGNED
 # CarrierSetup is platform-signed on stock and requests MANAGE_NETWORK_POLICY, a
 # signature-only permission it can't get under stock's per-device key on our build.
@@ -20,6 +19,18 @@ system_ext/priv-app/SettingsGoogleFutureFaceEnroll/SettingsGoogleFutureFaceEnrol
 # (wfc_emergency_address_carrier_app_string), e.g. AT&T, Cricket, Rogers, Telus.
 # vendor/gms ships its privapp allowlist; Google-signed, so PRESIGNED.
 product/priv-app/WfcActivation/WfcActivation.apk;PRESIGNED
+
+# Verizon. WfcActivation's Verizon flow (Wi-Fi calling emergency address) takes its
+# sign-in token from MyVerizonServices (com.verizon.mips.services, authority
+# com.verizon.services.loginclient); without it Wi-Fi calling cannot be turned on
+# with a Verizon or Verizon-MVNO SIM. VZWAPNLib is the com.vzw.apnlib library it uses.
+# Both are Verizon-signed, so PRESIGNED.
+product/app/VZWAPNLib/VZWAPNLib.apk;PRESIGNED
+product/etc/permissions/com.verizon.apn.xml
+product/etc/permissions/com.verizon.services.xml
+product/etc/permissions/features-verizon.xml
+system_ext/etc/permissions/vzw_mvs_permissions.xml
+system_ext/priv-app/MyVerizonServices/MyVerizonServices.apk;PRESIGNED
 
 # eSIM. EuiccGoogle (com.google.android.euicc) is the LPA: the only app with
 # android.service.euicc.EuiccService and the eSIM screens (add, switch, transfer).
@@ -42,10 +53,9 @@ system_ext/priv-app/EuiccSupportPixelPermissions/EuiccSupportPixelPermissions.ap
 # the whitechapel audio extension HAL, which AOSP ImsMedia lacks (calls ended
 # with CODE_MEDIA_INIT_FAILED). It shares android.uid.phone, so it must NOT be
 # PRESIGNED: extract-utils re-signs it with our platform key.
-system_ext/etc/sysconfig/preinstalled-packages-pixelimsmedia.xml
 system_ext/lib64/libpixelimsmedia.so
 system_ext/lib64/vendor.google.whitechapel.audio.audioext@4.0.so
-system_ext/lib64/vendor.google.whitechapel.audio.extension-V8-ndk.so
+system_ext/lib64/vendor.google.whitechapel.audio.extension-V10-ndk.so
 system_ext/priv-app/PixelImsMediaService/PixelImsMediaService.apk
 
 # Modem (MediaTek RIL glue, Pixel modem service). grilservice, ril-extension and
@@ -62,9 +72,6 @@ system_ext/etc/permissions/com.google.android.modem.pms.xml
 system_ext/etc/permissions/com.google.android.rilextension.xml
 system_ext/etc/permissions/google-ril.xml
 system_ext/etc/permissions/privapp-permlist_com.google.android.grilservice.xml
-system_ext/etc/sysconfig/preinstalled-packages-gril.xml
-system_ext/etc/sysconfig/preinstalled-packages-pixel-modem-service.xml
-system_ext/etc/sysconfig/preinstalled-packages-ril.xml
 system_ext/framework/com.google.android.modem.pms.lib.jar
 system_ext/framework/google-ril.jar
 system_ext/lib64/libmtkproperty.so
@@ -113,18 +120,6 @@ system_ext/framework/RadioConfigLib.jar
 system_ext/etc/permissions/com.android.qns.xml
 system_ext/priv-app/PixelQualifiedNetworksService/PixelQualifiedNetworksService.apk
 
-# Satellite (NTN). Stock's framework RRO already names com.google.android.satellite
-# as config_satellite_service_package, so without it the framework had nothing to
-# bind. PixelSatelliteService runs as android.uid.system, and MediaTek's service
-# needs DEVICE_POWER, so both are re-signed with the platform key, not PRESIGNED.
-# (satellite_sos.xml, the Satellite SOS feature declaration, comes from
-# vendor/gms, which installs the same path; shipping it here too breaks the
-# build with "overriding commands".)
-product/priv-app/SatelliteGateway-Phone-v96792000/SatelliteGateway-Phone-v96792000.apk;PRESIGNED
-system_ext/priv-app/PixelSatelliteService/PixelSatelliteService.apk
-system_ext/priv-app/VendorImplSatelliteService/VendorImplSatelliteService.apk
-product/etc/permissions/android.hardware.telephony.satellite.xml
-
 # Audio HAL parameter parser (IHalAdapterVendorExtension). system_ext.prop sets
 # ro.audio.ihaladaptervendorextension_enabled=true as stock does, which makes
 # audioserver hand vendor parameters to this service; before, nothing provided
@@ -155,21 +150,15 @@ system_ext/etc/init/sconed.rc
 # Camera extension and Pixel camera libraries. Google Camera and Pixel Camera
 # Services declare these as optional shared libraries. Every declaration points
 # at one of the jars below, so none names a missing file.
-product/etc/permissions/androidx.camera.extensions.impl.xml
 product/etc/permissions/com.google.pixel.camera.connectivity.impl.xml
 product/etc/permissions/com.google.pixel.camera.services.cameraidremapper.impl.xml
 product/etc/permissions/com.google.pixel.camera.services.lyricconfigprovider.impl.xml
-product/etc/sysconfig/preinstalled-packages-camera-services-base.xml
-product/etc/sysconfig/preinstalled-packages-camera-services-common.xml
-product/priv-app/GoogleCamera/GoogleCamera.apk;OVERRIDES=Camera2;PRESIGNED
 product/priv-app/PixelCameraServices/PixelCameraServices.apk;PRESIGNED
 system_ext/etc/permissions/com.google.android.camera.extensions.xml
-system_ext/etc/permissions/com.google.android.camerax.extensions.xml
 system_ext/etc/permissions/com.google.pixel.camera.connectivity.xml
 system_ext/etc/permissions/com.google.pixel.camera.services.cameraidremapper.xml
 system_ext/etc/permissions/com.google.pixel.camera.services.lyricconfigprovider.xml
 system_ext/framework/com.google.android.camera.extensions.jar
-system_ext/framework/com.google.android.camerax.extensions.jar
 system_ext/framework/com.google.pixel.camera.connectivity.jar
 system_ext/framework/com.google.pixel.camera.services.cameraidremapper.jar
 system_ext/framework/com.google.pixel.camera.services.lyricconfigprovider.jar
@@ -193,9 +182,6 @@ system_ext/etc/vintf/manifest/com.google.pixel.camera.services@1.0-service-googl
 
 # Adaptive Charging, Battery Health & 80% Charge Limit Discovery
 product/etc/sysconfig/adaptivecharging.xml
-
-# Google Camera power-save allowlist for HDR+ / background processing
-product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml
 
 # eSIM (eUICC) and Multiple Enabled Profiles (MEP) feature declarations
 product/etc/permissions/android.hardware.telephony.euicc.xml
