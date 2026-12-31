@@ -105,7 +105,8 @@ PRODUCT_PACKAGES += \
 # First-stage fstab and recovery init, copied from the stock vendor_boot
 PRODUCT_COPY_FILES += \
     vendor/google/yogi-images/proprietary/fstab.malibu:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/system/etc/fstab.malibu \
-    vendor/google/yogi-images/proprietary/init.recovery.malibu.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.malibu.rc
+    vendor/google/yogi-images/proprietary/init.recovery.malibu.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.malibu.rc \
+    device/google/yogi/recovery/init.recovery.touch.rc:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/init/init.recovery.touch.rc
 
 # pKVM (pvmfw is built from AOSP; prebuilt pvmfw is no longer allowed)
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
@@ -156,6 +157,10 @@ endif
 # (calls from favorites) read.
 PRODUCT_PACKAGES += \
     HiLight
+
+# Foldable device state policy provider
+PRODUCT_SYSTEM_SERVER_JARS_EXTRA += \
+    system_ext:yogi-services
 
 # Characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
