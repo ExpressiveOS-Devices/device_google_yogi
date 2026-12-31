@@ -1,0 +1,161 @@
+From 181e08aded51e0f5f44039edd48a5d6fc37a523b Mon Sep 17 00:00:00 2001
+From: LineageOS <dev@lineageos.org>
+Date: Tue, 15 Dec 2026 12:20:14 +0200
+Subject: [PATCH] Resolve private framework-res IDs dynamically
+
+---
+ .../PixelDisplayManager.smali                 | 18 +++++++++++---
+ .../manager/ComfortViewManagerProvider.smali  | 24 +++++++++++++++----
+ .../observers/AmbientLightObserver.smali      | 24 +++++++++++++++++--
+ 3 files changed, 57 insertions(+), 9 deletions(-)
+
+diff --git a/smali/com/android/pixeldisplayservice/PixelDisplayManager.smali b/smali/com/android/pixeldisplayservice/PixelDisplayManager.smali
+index e5e2fe6..5b30d57 100644
+--- a/smali/com/android/pixeldisplayservice/PixelDisplayManager.smali
++++ b/smali/com/android/pixeldisplayservice/PixelDisplayManager.smali
+@@ -3665,7 +3665,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1110179
++    const-string v1, "android:bool/config_dozeSupportsAodWallpaper"
++
++    invoke-static {v0, v1}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getBoolean(I)Z
+ 
+@@ -3764,7 +3768,11 @@
+ 
+     move-result-object v2
+ 
+-    const v4, 0x10e0082
++    const-string v4, "android:integer/config_defaultPeakRefreshRate"
++
++    invoke-static {v2, v4}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v4
+ 
+     invoke-virtual {v2, v4}, Landroid/content/res/Resources;->getInteger(I)I
+ 
+@@ -4243,7 +4251,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x111013e
++    const-string v1, "android:bool/config_cv_available"
++
++    invoke-static {v0, v1}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getBoolean(I)Z
+ 
+diff --git a/smali/com/android/pixeldisplayservice/features/comfortview/manager/ComfortViewManagerProvider.smali b/smali/com/android/pixeldisplayservice/features/comfortview/manager/ComfortViewManagerProvider.smali
+index 68075e4..6c8f7a2 100644
+--- a/smali/com/android/pixeldisplayservice/features/comfortview/manager/ComfortViewManagerProvider.smali
++++ b/smali/com/android/pixeldisplayservice/features/comfortview/manager/ComfortViewManagerProvider.smali
+@@ -723,7 +723,11 @@
+ 
+     move-result-object v10
+ 
+-    const v11, 0x1070090
++    const-string v11, "android:array/config_foldedDeviceStates"
++
++    invoke-static {v10, v11}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v11
+ 
+     invoke-virtual {v10, v11}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -733,7 +737,11 @@
+ 
+     move-result-object v11
+ 
+-    const v12, 0x1070098
++    const-string v12, "android:array/config_halfFoldedDeviceStates"
++
++    invoke-static {v11, v12}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v12
+ 
+     invoke-virtual {v11, v12}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -743,7 +751,11 @@
+ 
+     move-result-object v12
+ 
+-    const v13, 0x10700c4
++    const-string v13, "android:array/config_openDeviceStates"
++
++    invoke-static {v12, v13}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v13
+ 
+     invoke-virtual {v12, v13}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -753,7 +765,11 @@
+ 
+     move-result-object v13
+ 
+-    const v14, 0x1070049
++    const-string v14, "android:array/config_concurrentDisplayDeviceStates"
++
++    invoke-static {v13, v14}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v14
+ 
+     invoke-virtual {v13, v14}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+diff --git a/smali/com/android/pixeldisplayservice/observers/AmbientLightObserver.smali b/smali/com/android/pixeldisplayservice/observers/AmbientLightObserver.smali
+index c8eb46c..6bc31eb 100644
+--- a/smali/com/android/pixeldisplayservice/observers/AmbientLightObserver.smali
++++ b/smali/com/android/pixeldisplayservice/observers/AmbientLightObserver.smali
+@@ -24,6 +24,18 @@
+ 
+ 
+ # direct methods
++.method public static getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++    .locals 1
++
++    const/4 v0, 0x0
++
++    invoke-virtual {p0, p1, v0, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    return v0
++.end method
++
+ .method public constructor <init>(Landroid/content/Context;Landroid/os/Handler;ILandroid/hardware/Sensor;)V
+     .locals 9
+ 
+@@ -31,7 +43,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x10e0095
++    const-string v1, "android:integer/config_displayWhiteBalanceBrightnessFilterHorizon"
++
++    invoke-static {v0, v1}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getInteger(I)I
+ 
+@@ -43,7 +59,11 @@
+ 
+     const/4 v3, 0x1
+ 
+-    const v4, 0x1050109
++    const-string v4, "android:dimen/config_displayWhiteBalanceBrightnessFilterIntercept"
++
++    invoke-static {v0, v4}, Lcom/android/pixeldisplayservice/observers/AmbientLightObserver;->getFrameworkResId(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v4
+ 
+     invoke-virtual {v0, v4, v2, v3}, Landroid/content/res/Resources;->getValue(ILandroid/util/TypedValue;Z)V
+ 
+-- 
+2.56.1

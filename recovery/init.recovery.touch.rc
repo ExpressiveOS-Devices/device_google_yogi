@@ -1,0 +1,9 @@
+on early-boot
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/aoc_tbn_service_dev.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/touch_bus_negotiator.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/heatmap.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/touch_offload.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/goog_touch_interface.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/fst2.ko
+    exec u:r:modprobe:s0 -- /system/bin/insmod /modules/touch/sec_touch.ko
+    wait /sys/devices/virtual/goog_touch_interface/gti.0 5

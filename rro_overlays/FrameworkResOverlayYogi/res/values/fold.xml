@@ -65,6 +65,7 @@
     </integer-array>
     <item name="config_fixedOrientationLetterboxAspectRatio" format="float" type="dimen">1.001</item>
     <item name="config_letterboxVerticalPositionMultiplier" format="float" type="dimen">0.5</item>
+    <string name="config_deviceSpecificDeviceStatePolicyProvider" translatable="false">com.google.android.server.policy.YogiDeviceStatePolicyProvider</string>
     <string name="config_display_features" translatable="false">fold-[1038,0,1038,2152]</string>
     <string name="config_rearDisplayPhysicalAddress" translatable="false">4619827677550801153</string>
     <string-array name="config_deviceStatesAvailableForAppRequests">

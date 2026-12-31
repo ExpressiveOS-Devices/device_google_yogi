@@ -1,0 +1,4 @@
+recovery_only(`
+allow modprobe kernel:process setsched;
+allow modprobe self:capability sys_nice;
+')

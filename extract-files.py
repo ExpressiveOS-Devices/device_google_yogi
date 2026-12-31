@@ -15,6 +15,10 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from extract_utils.fixups_blob import (
+    blob_fixup,
+    blob_fixups_user_type,
+)
 from extract_utils.fixups_lib import (
     lib_fixup_remove_proto_version_suffix,
     lib_fixups_user_type,
@@ -27,6 +31,13 @@ lib_fixups: lib_fixups_user_type = {
     libs_proto_6_33_5: lib_fixup_remove_proto_version_suffix,
 }
 
+blob_fixups: blob_fixups_user_type = {
+    'product/etc/felica/common.cfg': blob_fixup()
+        .patch_file('osaifu-keitai.patch'),
+    'system_ext/priv-app/PixelDisplayService/PixelDisplayService.apk': blob_fixup()
+        .apktool_patch('pixeldisplayservice-patches'),
+}  # fmt: skip
+
 namespace_imports = [
     'hardware/google/interfaces',
     'hardware/google/pixel',
@@ -35,6 +46,7 @@ namespace_imports = [
 module = ExtractUtilsModule(
     'yogi',
     'google',
+    blob_fixups=blob_fixups,
     namespace_imports=namespace_imports,
     lib_fixups=lib_fixups,
     add_generated_carriersettings_file=True,
